@@ -9,7 +9,13 @@ struct Counter<T> {
     counts: HashMap<T, u64>,
 }
 
-impl<T: Eq + Hash> Counter<T> {
+impl<T: Hash + Eq> PartialEq for Counter<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.counts.len() == other.counts.len()
+    }
+}
+
+impl<T: Eq + PartialEq + Hash> Counter<T> {
     /// Create a new Counter.
     fn new() -> Self {
         Counter {
@@ -42,6 +48,7 @@ fn main() {
         "most common character: {:?}",
         charctr.counts.keys().max_by_key(|&c| charctr.times_seen(*c))
     );
+    println!("PartialEq testing: {}", charctr.eq(&charctr));
 
     let mut intctr = Counter::new();
     intctr.count(13);
