@@ -60,6 +60,21 @@ impl Convert for Celsius {
     }
 }
 
+#[derive(Debug)]
+struct User {
+    id: u64,
+    name: String
+}
+
+impl Default for User {
+    fn default() -> Self {
+        Self {
+            id: 1,
+            name: String::from("John Doe")
+        }
+    }
+}
+
 fn main() {
     let dog: Dog = Dog {
         name: String::from("Fido")
@@ -79,5 +94,19 @@ fn main() {
 
     let temperature: Celsius = Celsius(45.5);
 
-    println!("{:?} Celsius is {:?} Fahrenheit", temperature.0, temperature.convert().0)
+    println!("{:?} Celsius is {:?} Fahrenheit", temperature.0, temperature.convert().0);
+
+    println!("User: {:?}", User::default());
+
+    let user: User = User {
+        id: 5,
+        // ..User::default(),
+        name: String::from("Fido")
+    };
+
+    println!("User: {:?}", user);
+    println!("User name: {}\nUser ID: {}", user.name, user.id);
+
+    let no_user: Option<User> = None;
+    println!("User: {:?}", no_user.unwrap_or_default());
 }
