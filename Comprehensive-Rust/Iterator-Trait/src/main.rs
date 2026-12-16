@@ -31,6 +31,10 @@ fn main() {
         index: 0,
     };
 
+    let collection: Vec<&u64> = slice
+        .clone()
+        .collect();
+
     let result: u64 = slice
         .clone()
         .filter(|x| *x % 2 != 0)
@@ -38,6 +42,7 @@ fn main() {
         .sum();
 
     println!("Sum of numbers: {:?} is {:?}", numbers, result);
+    println!("Collection: {collection:?}");
 
     for &element in slice {
         print!("{}", element);
