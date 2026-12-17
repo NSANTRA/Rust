@@ -6,14 +6,13 @@
 ///
 /// Element `n` of the result is `values[(n+offset)%len] - values[n]`.
 fn offset_differences(offset: usize, values: Vec<i32>) -> Vec<i32> {
-    let mut result: Vec<i32> = Vec::new();
     let len: usize = values.len();
 
-    for idx in 0..len {
-        result.push(values[(idx + offset) % len] - values[idx]);
-    }
-
-    result
+    values
+        .iter()
+        .enumerate()
+        .map(|(idx, &value)| values[(idx + offset) % len] - value )
+        .collect()
 }
 
 #[test]
