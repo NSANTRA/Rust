@@ -1,5 +1,5 @@
 //! This module implements the garden, including a highly performant germination
 //! implementation.
 
-mod plant;
+pub mod plant;
 mod seeds;

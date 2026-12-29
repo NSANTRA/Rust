@@ -1,5 +1,6 @@
 use outer::Foo; // Used as a namespace
 use outer::inner;
+use garden::plant;
 mod garden;
 
 mod outer {
